@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: vimaru-news
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false   # you type this value in the Render dashboard
