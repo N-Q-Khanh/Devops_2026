@@ -1,0 +1,39 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: Build & syntax check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Backend
+        working-directory: backend
+        run: |
+          npm ci
+          node --check src/app.js
+          npm audit --omit=dev --audit-level=high
+
+      - name: Auth service
+        working-directory: auth-service
+        run: |
+          npm ci
+          node --check src/app.js
+          npm audit --omit=dev --audit-level=high
+
+      - name: Frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+  
